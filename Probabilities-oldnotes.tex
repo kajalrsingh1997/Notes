@@ -1,0 +1,236 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[compact]{titlesec}
+\usepackage[hang,flushmargin,stable]{footmisc}
+\usepackage[margin=20mm]{geometry}
+\usepackage[nohyperlinks,nolist]{acronym}
+\usepackage[T1]{fontenc}
+\usepackage[usenames,dvipsnames,table]{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{enumitem}
+\usepackage{eurosym}
+\usepackage{fancybox}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{float}
+\usepackage{lineno}
+\usepackage{lmodern}
+\usepackage{lscape}
+\usepackage{makecell}
+\usepackage{marginnote}
+\usepackage{multirow}
+\usepackage{pgfgantt}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{pgfplotstable}
+\usepgfplotslibrary{polar}
+\pgfplotsset{compat=1.12}
+\usepackage{pifont}
+\usepackage{sectsty}
+\usepackage{sidecap}
+\usepackage{soul} % for smarter (word-wrapping) underlining
+\setul{1pt}{.4pt} % 1pt below contents
+\usepackage{wrapfig}
+\usepackage{xspace}
+\usepackage{tabularx} 
+\usepackage{array} 
+\usepackage[table]{xcolor} 
+\usepackage[
+    backend=biber,
+    style=verbose
+]{biblatex}
+
+\usepackage{colortbl}
+
+\definecolor{tableblue}{HTML}{DCEFFA}
+% Optional column type 
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% HotFix from http://tex.stackexchange.com/a/300259/84485
+% Version1 of titlesec is not compatible with the latest texlive. 
+% Either the titlesec package must be updated, or the following HotFix used:
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\ttlh@hang}{\parindent\z@}{\parindent\z@\leavevmode}{}{}
+\patchcmd{\ttlh@hang}{\noindent}{}{}{}
+\makeatother
+
+% Fonts
+\usepackage{libertine}
+\usepackage[scaled=.875]{gillius2}
+\usepackage[libertine]{newtxmath}
+
+% Size
+\headheight=14pt
+\setlength{\parindent}{0pt}
+\titleformat*{\section}{\large}
+\titleformat*{\subsection}{\normalsize}
+\titleformat*{\subsubsection}{\normalsize}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\baselinestretch}{1.0} 
+
+% Color
+\definecolor{royalblue}{rgb}{0.0, 0.14, 0.4}
+\allsectionsfont{\sffamily\bfseries\raggedright\color{royalblue}}
+\let\oldfootnotesize\footnotesize
+\newcommand{\highlight}[1]{\colorbox{gray!15}{\small{#1}}}
+\newcommand{\marginLeft}[1]{\reversemarginpar\marginnote{\rotatebox{90}{\sffamily\bfseries\color{royalblue}\large{\phantom{j}#1}}}}
+\newcommand{\marginRight}[1]{\normalmarginpar\hspace{0pt}\marginpar{\rotatebox{0}{\sffamily\color{gray}\normalsize{#1}}}}
+\newcommand\colorrule{\vspace{4px}{\color{lightgray}\hrule}\vspace{4px}}
+
+% Work-package colours
+\definecolor{wpblue}{HTML}{007DB5}
+\definecolor{wpgreen}{HTML}{159600}
+\definecolor{wppurple}{HTML}{8054B3}
+
+% Milestone and deliverable colours
+\definecolor{milestone}{HTML}{005580}
+\definecolor{deliverable}{HTML}{A51600}
+
+% Other activity colours
+\definecolor{conference}{HTML}{58ABC1}
+\definecolor{seminar}{HTML}{F5B193}
+\definecolor{dissemination}{HTML}{AF8045}
+\definecolor{outreach}{HTML}{FFD77A}
+\definecolor{management}{HTML}{708090}
+% Bibliography
+%\bibliography{bibliography}
+%\usepackage[style=chem-acs,doi=false]{biblatex}
+
+% Headers and Footers
+\renewcommand{\footnotesize}{\fontsize{8bp}{1em}\selectfont}
+\renewcommand{\cite}{\autocite} % citations in footnotes
+% Explicitly set footnote font size to match call (i.e., 8pt).
+% Taken from http://tex.stackexchange.com/a/249422/84485
+\makeatletter
+\renewcommand\footnotesize{%
+   \@setfontsize\footnotesize\@ixpt{8}%
+   \abovedisplayskip 8\p@ \@plus2\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus\p@
+   \belowdisplayshortskip 4\p@ \@plus2\p@ \@minus2\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 4\p@ \@plus2\p@ \@minus2\p@
+               \parsep 2\p@ \@plus\p@ \@minus\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\makeatother
+
+\hypersetup{
+    pdftitle={H2020-MSCA-IF-2020},    % title
+    pdfauthor={},
+    colorlinks=true,
+    citecolor=black,
+    linkcolor=black,
+    urlcolor=blue
+  }
+
+% To correctly align fancy headers.
+% Courtesy of: http://tex.stackexchange.com/a/88136/84485
+\makeatletter
+\newcommand{\resetHeadWidth}{\f@nch@setoffs}
+\makeatother
+
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none,
+    giveninits=true,
+    maxbibnames=1,
+    minbibnames=1,
+    maxcitenames=1,
+    mincitenames=1,
+    uniquename=false,
+    uniquelist=false
+]{biblatex}
+
+\addbibresource{references.bib}
+
+% Initials followed by surname; first author + et al.
+\DeclareNameAlias{author}{given-family}
+\DefineBibliographyStrings{english}{andothers={et\addabbrvspace al\adddot}}
+
+% Plain journal/volume and no "p." or "pp."
+\DeclareFieldFormat{journaltitle}{#1}
+\DeclareFieldFormat{volume}{#1}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{eid}{#1}
+\DeclareFieldFormat{eprint}{arXiv\addcolon#1}
+
+% Author, Journal Volume (Year) Page/Article number
+% For unpublished entries: Author, arXiv:identifier (Year)
+\newbibmacro*{compactreference}{%
+  \printnames[author]{author}%
+  \setunit{\addcomma\space}%
+  \iffieldundef{journaltitle}
+    {%
+      \printfield{eprint}%
+      \setunit{\addspace}%
+      \printtext[parens]{\printfield{year}}%
+    }
+    {%
+      \printfield{journaltitle}%
+      \setunit{\addspace}%
+      \printfield{volume}%
+      \setunit{\addspace}%
+      \printtext[parens]{\printfield{year}}%
+      \setunit{\addspace}%
+      \iffieldundef{eid}
+        {\printfield{pages}}
+        {\printfield{eid}}%
+    }%
+}
+
+% Bibliography entries
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{compactreference}%
+  \usebibmacro{finentry}%
+}
+
+% Full compact citations in footnotes
+\DeclareCiteCommand{\footcite}[\mkbibfootnote]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\usebibmacro{compactreference}}
+  {\addsemicolon\space}
+  {\usebibmacro{postnote}}
+
+% Full compact citations directly in the text
+\DeclareCiteCommand{\cite}
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}\usebibmacro{compactreference}}
+  {\addsemicolon\space}
+  {\usebibmacro{postnote}}
+
+% Headers and Footers - specify Abrr and ProjectCode
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+%\fancyhead[C]{\small \color{gray}{\sffamily Abrr}}
+%\fancyfoot[L]{\small \color{gray}{\sffamily Marie Sk\l{}odowska-Curie Postdoctoral Fellowship -- ProjectCode}}
+\fancyfoot[R]{\small \color{gray}{\sffamily \thepage~of \pageref{LastPage}}}
+\resetHeadWidth
+\addbibresource{references.bib}
+\begin{document}
+\section{Basic Probability}
+
+\subsection*{Sample space}
+Results vary from one performance to the next as we cannot control certain variables. E.g. if we toss a coin twice there will be four possible results \{HH, HT, TH, TT\}. 
+Sample spaces:
+A set S that consists of all possible outcomes of a random experiment is called a sample space and each outcome is called a sample point. There can be many sample spaces for one experiment but there is usually only one that will provide the most information. E.g. if we toss a die one sample space is \{1,2,3,4,5,6\} while another is \{odd, even\}. 
+
+Finite sample points : a finite sample space (discrete). \\
+As many points as natural numbers : countably infinite sample space. (discrete)l.\\
+$0\leq x \leq1$: non-countably infinite sample space (also non discrete).
+
+\subsection*{Events}
+An event is a subset A of the sample space S. An event consisting of a single point of S is often called a simple or elementary event. Example: if we toss a coin twice then the event that only one head comes up is a subset consisting of the points (0,1) and (1,0), where 0 is tails and 1 denotes heads.
+
+S is called sure or certain event. And the empty set 
+
+\end{document}
